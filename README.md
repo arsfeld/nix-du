@@ -2,6 +2,8 @@
 
 An ncdu-like terminal UI for exploring Nix store derivation sizes.
 
+![nix-du demo](demo/nix-du.gif)
+
 ## Features
 
 - **Fast analysis**: reads the Nix store SQLite database (`/nix/var/nix/db/db.sqlite`) directly, then computes closure sizes in memory
