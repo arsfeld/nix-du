@@ -1,8 +1,8 @@
-# nix-du demo — render with:
-#   nix run nixpkgs#vhs -- demo/nix-du.tape
-# Run from the repo root after `nix build` (uses ./result/bin/nix-du).
+# nix-ncdu demo — render with:
+#   nix run nixpkgs#vhs -- demo/nix-ncdu.tape
+# Run from the repo root after `nix build` (uses ./result/bin/nix-ncdu).
 
-Output demo/nix-du.gif
+Output demo/nix-ncdu.gif
 
 Set Shell bash
 Set FontSize 14
@@ -12,7 +12,7 @@ Set Padding 10
 Set Framerate 24
 Set WaitTimeout 60s
 
-# Put the built binary on PATH off-camera so the command reads as `nix-du`.
+# Put the built binary on PATH off-camera so the command reads as `nix-ncdu`.
 Hide
 Type "export PATH=$PWD/result/bin:$PATH"
 Enter
@@ -20,7 +20,7 @@ Type "clear"
 Enter
 Show
 
-Type "nix-du"
+Type "nix-ncdu"
 Sleep 500ms
 Enter
 

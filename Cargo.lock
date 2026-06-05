@@ -463,7 +463,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "nix-du"
+name = "nix-ncdu"
 version = "0.1.0"
 dependencies = [
  "anyhow",

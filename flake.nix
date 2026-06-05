@@ -24,7 +24,7 @@
         };
       in {
         packages.default = pkgs.rustPlatform.buildRustPackage {
-          pname = "nix-du";
+          pname = "nix-ncdu";
           version = "0.1.0";
           inherit src;
           cargoHash = "sha256-1aYOo4JwLGdN3Ox6Ztfv7AptEADUpk3hFH6EPo4rIZc=";
@@ -34,13 +34,13 @@
           meta = {
             description = "ncdu-like TUI for Nix store derivation sizes";
             license = pkgs.lib.licenses.mit;
-            mainProgram = "nix-du";
+            mainProgram = "nix-ncdu";
           };
         };
 
         apps.default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/nix-du";
+          program = "${self.packages.${system}.default}/bin/nix-ncdu";
         };
 
         devShells.default = pkgs.mkShell {

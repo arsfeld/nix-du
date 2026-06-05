@@ -211,7 +211,7 @@ impl App {
             .selected()
             .and_then(|i| view.entries.get(i));
 
-        let title = format!(" nix-du — {} ", view.title);
+        let title = format!(" nix-ncdu — {} ", view.title);
         frame.render_widget(
             Paragraph::new(title).style(Style::default().add_modifier(Modifier::BOLD)),
             chunks[0],
@@ -370,7 +370,7 @@ impl App {
 
     fn draw_help(&self, frame: &mut Frame) {
         let text = vec![
-            Line::from("nix-du — ncdu-like browser for Nix store derivations"),
+            Line::from("nix-ncdu — ncdu-like browser for Nix store derivations"),
             Line::from(""),
             Line::from("Sizes shown are NAR closure sizes (includes all dependencies)."),
             Line::from("Group totals sum derivations and may double-count shared deps."),

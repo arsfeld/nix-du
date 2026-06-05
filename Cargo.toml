@@ -1,5 +1,5 @@
 [package]
-name = "nix-du"
+name = "nix-ncdu"
 version = "0.1.0"
 edition = "2021"
 description = "ncdu-like TUI for Nix store derivation disk usage"

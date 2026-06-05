@@ -1,8 +1,8 @@
-# nix-du
+# nix-ncdu
 
 An ncdu-like terminal UI for exploring Nix store derivation sizes.
 
-![nix-du demo](demo/nix-du.gif)
+![nix-ncdu demo](demo/nix-ncdu.gif)
 
 ## Features
 
@@ -28,8 +28,8 @@ nix run
 Or build the binary and run it:
 
 ```bash
-nix build        # produces ./result/bin/nix-du
-./result/bin/nix-du
+nix build        # produces ./result/bin/nix-ncdu
+./result/bin/nix-ncdu
 ```
 
 With Cargo:
@@ -81,7 +81,7 @@ indicates the entry type:
 ## Notes
 
 - The initial scan reads the store database directly and is fast — a few seconds even on large stores.
-- The database is opened **read-only**; nix-du never writes to it.
+- The database is opened **read-only**; nix-ncdu never writes to it.
 - Group totals sum derivation closure sizes and **may double-count** shared dependencies.
 - Only paths present in the local store are included.
 
