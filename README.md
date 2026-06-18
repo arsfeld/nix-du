@@ -21,6 +21,14 @@ Sizes are **NAR closure sizes** — the serialized size of a path plus everythin
 
 ## Usage
 
+Run it directly from GitHub without cloning:
+
+```bash
+nix run github:arsfeld/nix-du
+```
+
+Or, from a checkout of this repo:
+
 ```bash
 nix run
 ```
