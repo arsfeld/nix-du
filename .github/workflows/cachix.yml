@@ -1,0 +1,42 @@
+name: Build and push to Cachix
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+
+jobs:
+  build:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-latest
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
+          - system: x86_64-darwin
+            runner: macos-13
+          - system: aarch64-darwin
+            runner: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - uses: cachix/cachix-action@v16
+        with:
+          name: nix-du
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      # Build the package. cachix-action auto-pushes every store path
+      # realised during the job, so the result and its closure are cached.
+      - run: nix build --print-build-logs .#default
+
+      # Realise the devShell's dependencies so they get cached too.
+      - run: nix develop --print-build-logs --command true

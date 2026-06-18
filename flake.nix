@@ -1,6 +1,11 @@
 {
   description = "ncdu-like TUI for Nix store derivation sizes";
 
+  nixConfig = {
+    extra-substituters = [ "https://nix-du.cachix.org" ];
+    extra-trusted-public-keys = [ "nix-du.cachix.org-1:5cp9cheggOdIAYtdbqpw/600NrKR8r1duEn7jX+qCSw=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
